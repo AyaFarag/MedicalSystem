@@ -10,5 +10,7 @@ namespace Medical.Domain.Interface
     public interface IAppointmentRepository
     {
         Task create(Appointment entity);
+
+        Task CustomFuncton();
     }
 }

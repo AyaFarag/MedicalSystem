@@ -13,7 +13,9 @@ namespace Medical.Infrastructure.Configuration
     {
         public static IServiceCollection AddInfrustructureService(this IServiceCollection services)
         {
-
+            services.AddScoped<IUnitOfWork, UnitOfWork>();
+            services.AddScoped<IDoctorRepository, DoctorRepository>();
+            services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             services.AddScoped<IAppointmentRepository, AppointmentRepository>();
             return services;
         }

@@ -9,17 +9,20 @@ using System.Threading.Tasks;
 
 namespace Medical.Infrastructure.Repository
 {
-    public class AppointmentRepository : IAppointmentRepository
+    public class AppointmentRepository : Repository<Appointment> , IAppointmentRepository
     {
         private ApplicationDBContext _context;
-        public AppointmentRepository(ApplicationDBContext context) 
-        {
-            _context = context;
-        }
+        public AppointmentRepository(ApplicationDBContext context) : base(context) { }
+       
         public async Task create(Appointment entity)
         {
             _context.Appointments.Add(entity);
            await _context.SaveChangesAsync();
+        }
+
+        public Task CustomFuncton()
+        {
+            throw new NotImplementedException();
         }
     }
 }
